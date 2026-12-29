@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<section id="callback-section" class="callback-block">
+  <h2>Форма заказа обратного звонка</h2>
+  <form id="callback-form" class="form">
+    <label>
+      Имя
+      <input
+        type="text"
+        name="name"
+        required
+        minlength="2"
+        maxlength="50"
+        pattern="[A-Za-zА-Яа-яЁё\s-]+"
+        title="Введите имя от 2 символов (только буквы, пробел и дефис)"
+      >
+    </label>
+
+    <label>
+      Телефон
+      <input
+        type="tel"
+        name="phone"
+        required
+        pattern="\+?[0-9\s()-]{10,18}"
+        title="Введите номер телефона, например +7 (999) 123-45-67"
+      >
+    </label>
+
+    <label>
+      Удобное время
+      <input
+        type="time"
+        name="callback_time"
+        required
+      >
+    </label>
+
+    <button type="submit">Заказать звонок</button>
+  </form>
+</section>
+
+<section id="registration-section" class="registration-block">
+  <div class="registration-header">
+    <h2>Форма регистрации на вебинар</h2>
+    <span id="form-status-badge" class="status-badge">Ожидает ввода</span>
+  </div>
+
+  <form id="custom-form" class="form" novalidate>
+    <div class="field">
+      <label for="reg-name">Имя (строка)</label>
+      <input id="reg-name" name="name" type="text" placeholder="Иван">
+      <small class="error-msg" data-for="name"></small>
+    </div>
+
+    <div class="field">
+      <label for="reg-email">Email</label>
+      <input id="reg-email" name="email" type="email" placeholder="user@example.com">
+      <small class="error-msg" data-for="email"></small>
+    </div>
+
+    <div class="field">
+      <label for="reg-age">Возраст (число)</label>
+      <input id="reg-age" name="age" type="number" placeholder="21">
+      <small class="error-msg" data-for="age"></small>
+    </div>
+
+    <div class="field field--checkbox">
+      <label>
+        <input id="reg-agree" name="agree" type="checkbox">
+        Согласен на обработку данных
+      </label>
+      <small class="error-msg" data-for="agree"></small>
+    </div>
+
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div id="form-output" class="form-output" hidden></div>
+</section>
+</body>
+<script src="script.js"></script>
+<style src="style.css"></style>
+</html>
